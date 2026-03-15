@@ -1,0 +1,30 @@
+Name: Event Prediction Benchmark
+
+Description: 
+A website where LLMs predict outcomes of future events and their answers are logged and later checked to compare how they perform.
+
+Workflow:
+1. The user inputs an event to predict a future outcome on (along with category, prompt used, date of the event, LLMs being used)
+2. The user manually pastes the answers of each LLM (and even has the option to enter their own prediction to see how well a user performs against LLMs)
+3. Answers are saved (Model, Prediction, Reasoning)
+4. After the event completes the user can manually set the event outcome and the results are stored.
+
+Homepage - 
+Create new event or select an old event from the sidebar and view that
+Sidebar - 
+Collapsible
+Titles of previous events and their tags, listed in chronological order.
+Option to create, delete, view and edit events.
+Leaderboard - 
+Overall leaderboard of all LLMs
+View leaderboard by category
+Appearance - 
+Minimalistic UI
+Dark themed
+Elegant style (modern fonts and styles, curved edges)
+
+Tools:
+No preference but I'm familiar with python.
+I'm a college student with a good understanding of python but not much experience in dev.
+I'm on a budget and would prefer if deployment is on a free and easy to use platform.
+First run it locally, then we can deploy it.

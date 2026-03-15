@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Prediction Benchmark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>Benchmark.AI</h2>
+        <div class="event-list" id="eventList">
+            <!-- Events populated by JS -->
+        </div>
+        <button class="new-event-btn" id="showCreateModal">New Event</button>
+    </aside>
+
+    <main class="main-content">
+        <div class="container" id="appContent">
+            <!-- Content dynamically swapped by JS -->
+            <div id="welcomeView">
+                <h1>Welcome</h1>
+                <p class="subtitle">Select an event from the sidebar or create a new one to start benchmarking.</p>
+                <div class="glass-card">
+                    <p>Track how LLMs perform against real-world future events.</p>
+                </div>
+            </div>
+
+            <div id="eventDetailView" style="display: none;">
+                <h1 id="viewTitle">Event Title</h1>
+                <p id="viewMeta" class="subtitle">Category • Date</p>
+                
+                <div class="glass-card">
+                    <h3>The Prompt</h3>
+                    <p id="viewPrompt" style="margin-top: 10px; font-style: italic; color: var(--text-secondary);"></p>
+                </div>
+
+                <div class="predictions-header">
+                    <h2>Predictions</h2>
+                    <button class="btn-secondary" id="showAddPrediction">Add Prediction</button>
+                </div>
+                
+                <div id="predictionsList">
+                    <!-- Predictions populated here -->
+                </div>
+
+                <div id="outcomeSection" style="margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 40px;">
+                    <h2>Final Outcome</h2>
+                    <div id="outcomeDisplay" class="glass-card" style="margin-top: 16px; border-color: #10b981; display: none;">
+                        <p id="outcomeText"></p>
+                    </div>
+                    <button class="btn-primary" id="setOutcomeBtn" style="margin-top: 16px;">Set Event Outcome</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="overlay" id="createEventOverlay">
+        <div class="modal">
+            <h2>Create New Event</h2>
+            <form id="createEventForm" style="margin-top: 24px;">
+                <div class="form-group">
+                    <label>Event Title</label>
+                    <input type="text" id="eventTitle" placeholder="Will SpaceX land on Mars by 2030?" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="eventCategory" placeholder="Space, Politics, Tech..." required>
+                </div>
+                <div class="form-group">
+                    <label>The Prompt Given to LLMs</label>
+                    <textarea id="eventPrompt" rows="3" placeholder="Provide a detailed prompt..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Event Date</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 32px;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Create</button>
+                    <button type="button" class="btn-secondary closeModal" style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay" id="addPredictionOverlay">
+        <div class="modal">
+            <h2>Add Prediction</h2>
+            <form id="addPredictionForm" style="margin-top: 24px;">
+                <input type="hidden" id="targetEventId">
+                <div class="form-group">
+                    <label>Model Name</label>
+                    <input type="text" id="modelName" placeholder="GPT-4o, Claude 3.5, My Prediction..." required>
+                </div>
+                <div class="form-group">
+                    <label>Prediction (Short Answer)</label>
+                    <input type="text" id="modelPrediction" placeholder="Yes / No / Specific Team..." required>
+                </div>
+                <div class="form-group">
+                    <label>Reasoning (Full Answer)</label>
+                    <textarea id="modelReasoning" rows="4" placeholder="Paste the full reasoning or explanation..." required></textarea>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="isUser" style="width: auto;">
+                    <label style="margin-bottom: 0;">Is this a human prediction?</label>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 32px;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Save</button>
+                    <button type="button" class="btn-secondary closeModal" style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay" id="setOutcomeOverlay">
+        <div class="modal">
+            <h2>Set Final Outcome</h2>
+            <p class="subtitle" style="margin-top: 8px;">What actually happened?</p>
+            <form id="setOutcomeForm" style="margin-top: 24px;">
+                <div class="form-group">
+                    <label>Final Result</label>
+                    <textarea id="finalOutcomeText" rows="4" placeholder="Describe the actual outcome..." required></textarea>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 32px;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Verify Event</button>
+                    <button type="button" class="btn-secondary closeModal" style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
